@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title id="pageTitle">CLM Public School | Aimnabad, Greater Noida</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700;800&family=Nunito+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+/* ═══════════════════════════════════════════════════════
+   GLOBAL RESET & VARIABLES
+═══════════════════════════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --maroon:#8B1A1A;
+  --maroon-d:#5c1010;
+  --maroon-l:#b52020;
+  --gold:#D4A017;
+  --gold-l:#f0c44a;
+  --cream:#FDF6E3;
+  --cream-d:#f5ead0;
+  --white:#ffffff;
+  --off-white:#f9f7f4;
+  --text:#2d2417;
+  --text-m:#5a4e3a;
+  --text-l:#8c7c65;
+  --border:#e8dcc8;
+  --shadow:0 4px 24px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 48px rgba(0,0,0,.16);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito Sans',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+
+/* ═══════════════════════════════════════════════════════
+   TOP BAR
+═══════════════════════════════════════════════════════ */
+.topbar{background:var(--maroon-d);padding:8px 0;font-size:.8rem}
+.topbar .wrap{max-width:1300px;margin:auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topbar .t-left,.topbar .t-right{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.topbar span,.topbar a{color:rgba(255,255,255,.82);display:flex;align-items:center;gap:6px}
+.topbar a:hover{color:var(--gold-l)}
+.topbar .t-btn{background:var(--gold);color:var(--maroon-d)!important;padding:4px 14px;border-radius:3px;font-weight:700;font-size:.78rem}
+.topbar .t-btn:hover{background:var(--gold-l)!important}
+
+/* ═══════════════════════════════════════════════════════
+   HEADER
+═══════════════════════════════════════════════════════ */
+header{background:var(--white);box-shadow:0 2px 16px rgba(0,0,0,.1);position:sticky;top:0;z-index:900}
+.header-wrap{max-width:1300px;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo-area{display:flex;align-items:center;gap:14px;padding:10px 0;cursor:pointer}
+.logo-crest{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--maroon),var(--maroon-d));border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-crest span{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:800;color:var(--gold);letter-spacing:.5px}
+.logo-text .sname{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--maroon);line-height:1.2}
+.logo-text .saddr{font-size:.7rem;color:var(--text-l);letter-spacing:.3px;margin-top:2px}
+.logo-text .stag{font-size:.68rem;color:var(--maroon);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+
+/* NAV */
+nav{display:flex;align-items:center}
+.nav-ul{list-style:none;display:flex;align-items:center;gap:0}
+.nav-ul>li{position:relative}
+.nav-ul>li>a{display:block;padding:20px 13px;font-size:.84rem;font-weight:600;color:var(--text-m);transition:color .2s;white-space:nowrap;letter-spacing:.2px}
+.nav-ul>li>a:hover,.nav-ul>li.active>a{color:var(--maroon)}
+.nav-ul>li>a::after{content:'';display:block;height:3px;background:var(--maroon);width:0;transition:width .25s;margin-top:-3px;border-radius:2px}
+.nav-ul>li:hover>a::after,.nav-ul>li.active>a::after{width:100%}
+/* dropdown */
+.drop{display:none;position:absolute;top:100%;left:0;min-width:230px;background:var(--white);border-top:3px solid var(--maroon);box-shadow:0 8px 32px rgba(0,0,0,.14);list-style:none;z-index:999}
+.nav-ul>li:hover .drop{display:block}
+.drop li a{display:block;padding:10px 18px;font-size:.82rem;color:var(--text-m);border-bottom:1px solid var(--border);transition:background .18s,color .18s,padding .18s}
+.drop li a:hover{background:var(--maroon);color:var(--white);padding-left:24px}
+/* sub-drop */
+.drop li{position:relative}
+.sub-drop{display:none;position:absolute;left:100%;top:0;min-width:200px;background:var(--white);border-top:3px solid var(--gold);box-shadow:0 8px 32px rgba(0,0,0,.14);list-style:none;z-index:999}
+.drop li:hover .sub-drop{display:block}
+.sub-drop li a{font-size:.8rem}
+
+.nav-cta{background:var(--maroon)!important;color:var(--white)!important;border-radius:4px;padding:10px 16px!important;font-weight:700!important;transition:background .2s!important}
+.nav-cta:hover{background:var(--maroon-l)!important}
+.nav-cta::after{display:none!important}
+
+/* hamburger */
+.hamb{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px}
+.hamb span{width:24px;height:2px;background:var(--maroon);border-radius:2px;display:block;transition:.3s}
+
+/* ═══════════════════════════════════════════════════════
+   MOBILE DRAWER
+═══════════════════════════════════════════════════════ */
+.mob-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1998}
+.mob-overlay.show{display:block}
+.mob-drawer{position:fixed;top:0;right:-110%;width:82%;max-width:340px;height:100vh;background:var(--white);z-index:1999;transition:right .35s ease;overflow-y:auto;padding:24px 20px}
+.mob-drawer.open{right:0}
+.mob-close{text-align:right;font-size:1.4rem;color:var(--maroon);cursor:pointer;margin-bottom:16px}
+.mob-ul{list-style:none}
+.mob-ul li a{display:block;padding:12px 0;border-bottom:1px solid var(--border);font-size:.92rem;color:var(--text-m);font-weight:600}
+.mob-ul li a:hover{color:var(--maroon)}
+
+/* ═══════════════════════════════════════════════════════
+   PAGE SECTIONS (SPA navigation)
+═══════════════════════════════════════════════════════ */
+.page-section{display:none}
+.page-section.active{display:block}
+
+/* ═══════════════════════════════════════════════════════
+   HERO SLIDER
+═══════════════════════════════════════════════════════ */
+.hero{position:relative;height:88vh;min-height:500px;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.slide.on{opacity:1}
+.slide-bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.06);transition:transform 9s ease}
+.slide.on .slide-bg{transform:scale(1)}
+.slide-ov{position:absolute;inset:0;background:linear-gradient(100deg,rgba(91,16,16,.88) 0%,rgba(91,16,16,.5) 55%,rgba(0,0,0,.2) 100%)}
+.slide-body{position:relative;z-index:2;max-width:1300px;margin:auto;padding:0 40px;height:100%;display:flex;align-items:center}
+.slide-text{transform:translateY(24px);opacity:0;transition:transform .9s .4s,opacity .9s .4s;max-width:680px}
+.slide.on .slide-text{transform:translateY(0);opacity:1}
+.s-tag{display:inline-block;background:var(--gold);color:var(--maroon-d);font-size:.72rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;border-radius:2px;margin-bottom:14px}
+.slide-text h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.8rem);font-weight:800;color:var(--white);line-height:1.2;margin-bottom:14px}
+.slide-text p{color:rgba(255,255,255,.85);font-size:1rem;max-width:520px;line-height:1.7;margin-bottom:26px}
+.slide-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-gold{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--maroon-d);font-weight:800;padding:13px 30px;border-radius:3px;font-size:.88rem;transition:background .2s,transform .2s}
+.btn-gold:hover{background:var(--gold-l);transform:translateY(-2px)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;border:2px solid rgba(255,255,255,.7);color:var(--white);padding:12px 26px;border-radius:3px;font-size:.88rem;font-weight:600;transition:border-color .2s,background .2s}
+.btn-ghost:hover{border-color:var(--white);background:rgba(255,255,255,.12)}
+.hero-dots{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:10}
+.h-dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--white);cursor:pointer;transition:background .3s}
+.h-dot.on{background:var(--gold);border-color:var(--gold)}
+.slide-0 .slide-bg{background-image:url('https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1400&q=80')}
+.slide-1 .slide-bg{background-image:url('https://images.unsplash.com/photo-1544717305-2782549b5136?w=1400&q=80')}
+.slide-2 .slide-bg{background-image:url('https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=1400&q=80')}
+
+/* ═══════════════════════════════════════════════════════
+   TICKER
+═══════════════════════════════════════════════════════ */
+.ticker{background:var(--maroon);overflow:hidden;padding:10px 0}
+.ticker-in{display:flex;align-items:center}
+.ticker-lbl{background:var(--gold);color:var(--maroon-d);font-weight:800;font-size:.76rem;letter-spacing:1.5px;text-transform:uppercase;padding:0 20px;white-space:nowrap;flex-shrink:0}
+.ticker-track{flex:1;overflow:hidden}
+.ticker-txt{display:flex;white-space:nowrap;animation:scroll-ticker 30s linear infinite}
+.ticker-txt span{color:rgba(255,255,255,.88);font-size:.82rem;padding:0 42px}
+.ticker-txt span i{color:var(--gold-l);margin-right:8px}
+@keyframes scroll-ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ═══════════════════════════════════════════════════════
+   SECTIONS COMMON
+═══════════════════════════════════════════════════════ */
+.sec{padding:76px 0}
+.wrap{max-width:1300px;margin:auto;padding:0 24px}
+.sec-label{font-size:.72rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--maroon);margin-bottom:8px}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700;color:var(--maroon-d);margin-bottom:12px}
+.sec-title em{color:var(--gold);font-style:normal}
+.sec-desc{color:var(--text-m);max-width:620px;line-height:1.8;font-size:.94rem}
+.divider{width:60px;height:4px;background:var(--gold);border-radius:2px;margin:14px 0 28px}
+.divider.center{margin:14px auto 28px}
+.center-head{text-align:center}
+.bg-cream{background:var(--cream)}
+.bg-cream-d{background:var(--cream-d)}
+
+/* ═══════════════════════════════════════════════════════
+   ABOUT SECTION
+═══════════════════════════════════════════════════════ */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about-img-wrap{position:relative}
+.about-img{border-radius:6px;width:100%;object-fit:cover;height:420px;box-shadow:var(--shadow-lg)}
+.about-ribbon{position:absolute;bottom:-20px;right:-20px;background:var(--maroon);color:var(--white);padding:22px 24px;border-radius:6px;text-align:center;box-shadow:0 8px 30px rgba(91,16,16,.35)}
+.about-ribbon .big{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:800;color:var(--gold-l);line-height:1}
+.about-ribbon .sm{font-size:.72rem;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.75);margin-top:4px}
+.features-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.feat{display:flex;align-items:flex-start;gap:10px;background:var(--cream);border-left:3px solid var(--gold);padding:12px;border-radius:4px}
+.feat i{color:var(--maroon);margin-top:2px;flex-shrink:0}
+.feat span{font-size:.86rem;font-weight:600;color:var(--text-m)}
+
+/* ═══════════════════════════════════════════════════════
+   MESSAGES
+═══════════════════════════════════════════════════════ */
+.msg-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.msg-card{background:var(--white);border-radius:8px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.msg-top{background:var(--maroon);padding:28px 28px 0;display:flex;gap:18px;align-items:flex-end}
+.msg-avatar{width:90px;height:90px;border-radius:50%;border:4px solid var(--gold);object-fit:cover;flex-shrink:0;background:#c9a97a;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--maroon-d)}
+.msg-person{color:var(--white);padding-bottom:20px}
+.msg-person .pname{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700}
+.msg-person .prole{font-size:.76rem;letter-spacing:1px;text-transform:uppercase;color:var(--gold-l);margin-top:4px}
+.msg-body{padding:24px 28px 28px}
+.msg-quote{font-size:3rem;color:var(--gold);line-height:.6;margin-bottom:8px;font-family:serif}
+.msg-body p{font-size:.9rem;color:var(--text-m);line-height:1.8;font-style:italic}
+.msg-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;color:var(--maroon);font-size:.83rem;font-weight:700;border-bottom:2px solid var(--gold);padding-bottom:2px}
+
+/* ═══════════════════════════════════════════════════════
+   INFRASTRUCTURE
+═══════════════════════════════════════════════════════ */
+.infra-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.infra-card{border-radius:8px;overflow:hidden;box-shadow:var(--shadow);position:relative;height:200px}
+.infra-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.infra-card:hover img{transform:scale(1.07)}
+.infra-ov{position:absolute;inset:0;background:linear-gradient(0deg,rgba(91,16,16,.85) 0%,transparent 60%);display:flex;align-items:flex-end;padding:16px}
+.infra-ov span{color:var(--white);font-weight:700;font-size:.88rem;display:flex;align-items:center;gap:8px}
+.infra-ov span i{color:var(--gold-l)}
+
+/* ═══════════════════════════════════════════════════════
+   STATS
+═══════════════════════════════════════════════════════ */
+.stats-band{background:var(--maroon);padding:56px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stat-item{text-align:center;padding:28px 20px;position:relative}
+.stat-item+.stat-item::before{content:'';position:absolute;left:0;top:20%;height:60%;width:1px;background:rgba(255,255,255,.2)}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:800;color:var(--gold-l);line-height:1}
+.stat-lbl{font-size:.76rem;color:rgba(255,255,255,.75);text-transform:uppercase;letter-spacing:1.5px;margin-top:6px;font-weight:600}
+
+/* ═══════════════════════════════════════════════════════
+   NEWS & EVENTS
+═══════════════════════════════════════════════════════ */
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.news-card{background:var(--white);border-radius:8px;overflow:hidden;box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s}
+.news-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.news-img{height:180px;overflow:hidden}
+.news-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.news-card:hover .news-img img{transform:scale(1.06)}
+.news-body{padding:20px}
+.news-date{font-size:.73rem;color:var(--maroon);font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.news-body h3{font-family:'Cormorant Garamond',serif;font-size:1.12rem;color:var(--maroon-d);margin-bottom:8px;line-height:1.4}
+.news-body p{font-size:.83rem;color:var(--text-m);line-height:1.6}
+.news-more{display:inline-flex;align-items:center;gap:5px;margin-top:14px;color:var(--maroon);font-size:.8rem;font-weight:700}
+
+/* ═══════════════════════════════════════════════════════
+   GALLERY GRID
+═══════════════════════════════════════════════════════ */
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:180px;gap:12px;margin-top:36px}
+.g-item{border-radius:6px;overflow:hidden;position:relative;cursor:pointer}
+.g-item:nth-child(1),.g-item:nth-child(5){grid-column:span 2;grid-row:span 2}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.g-item:hover img{transform:scale(1.08)}
+.g-ov{position:absolute;inset:0;background:rgba(91,16,16,.6);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s}
+.g-item:hover .g-ov{opacity:1}
+.g-ov i{color:var(--white);font-size:1.8rem}
+
+/* LIGHTBOX */
+.lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:5000;align-items:center;justify-content:center}
+.lb.show{display:flex}
+.lb img{max-width:90vw;max-height:90vh;border-radius:4px}
+.lb-close{position:absolute;top:20px;right:28px;color:var(--white);font-size:2rem;cursor:pointer}
+
+/* ═══════════════════════════════════════════════════════
+   ADMISSION FORM
+═══════════════════════════════════════════════════════ */
+.admission-wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:56px;align-items:start}
+.admission-info h2{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--maroon-d);margin-bottom:14px}
+.adm-points{list-style:none;margin-top:18px}
+.adm-points li{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;font-size:.88rem;color:var(--text-m)}
+.adm-points li i{color:var(--maroon);margin-top:2px}
+.form-box{background:var(--white);border-radius:8px;box-shadow:var(--shadow-lg);padding:36px}
+.form-box h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--maroon-d);margin-bottom:24px}
+.fg{margin-bottom:18px}
+.fg label{display:block;font-size:.8rem;font-weight:700;color:var(--text-m);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.fg input,.fg select,.fg textarea{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:4px;font-family:'Nunito Sans',sans-serif;font-size:.9rem;background:var(--cream);transition:border-color .2s;outline:none;color:var(--text)}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--maroon);background:var(--white)}
+.fg textarea{resize:vertical;min-height:90px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.btn-submit{width:100%;background:var(--maroon);color:var(--white);border:none;padding:13px;border-radius:4px;font-size:.95rem;font-weight:700;cursor:pointer;font-family:'Nunito Sans',sans-serif;transition:background .2s;letter-spacing:.5px}
+.btn-submit:hover{background:var(--maroon-l)}
+
+/* ═══════════════════════════════════════════════════════
+   CONTACT
+═══════════════════════════════════════════════════════ */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.ci{display:flex;gap:16px;align-items:flex-start;margin-bottom:22px}
+.ci-ico{width:44px;height:44px;border-radius:6px;background:var(--maroon);color:var(--gold-l);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.95rem}
+.ci-lbl{font-size:.72rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--text-l);margin-bottom:3px}
+.ci-val{font-size:.92rem;color:var(--text-m)}
+
+/* ═══════════════════════════════════════════════════════
+   ★ PUBLIC DISCLOSURE (CBSE MANDATORY) ★
+═══════════════════════════════════════════════════════ */
+.pd-hero{background:linear-gradient(120deg,var(--maroon-d),var(--maroon));padding:52px 0;text-align:center}
+.pd-hero h1{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:800;color:var(--white);margin-bottom:8px}
+.pd-hero p{color:rgba(255,255,255,.78);font-size:.9rem}
+.pd-breadcrumb{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;font-size:.8rem;color:rgba(255,255,255,.65)}
+.pd-breadcrumb a{color:rgba(255,255,255,.85)}
+.pd-breadcrumb a:hover{color:var(--gold-l)}
+
+.pd-body{padding:60px 0}
+.pd-section{margin-bottom:52px}
+.pd-section-head{display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid var(--border)}
+.pd-section-head .pd-letter{width:48px;height:48px;border-radius:50%;background:var(--maroon);color:var(--white);font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pd-section-head .pd-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--maroon-d)}
+.pd-section-head .pd-subtitle{font-size:.78rem;color:var(--text-l);margin-top:2px}
+
+/* tables */
+.pd-table-wrap{overflow-x:auto;border-radius:6px;box-shadow:0 2px 16px rgba(0,0,0,.08)}
+.pd-table{width:100%;border-collapse:collapse;font-size:.87rem}
+.pd-table th{background:var(--maroon);color:var(--white);padding:12px 16px;font-weight:700;text-align:left;font-size:.8rem;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap}
+.pd-table td{padding:12px 16px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text-m)}
+.pd-table tr:nth-child(even) td{background:var(--cream)}
+.pd-table tr:hover td{background:var(--cream-d)}
+.pd-table .sno{width:60px;color:var(--text-l);font-weight:700;font-size:.8rem}
+.pd-table .info-col{font-weight:700;color:var(--text);width:42%}
+.pd-table .detail-col{color:var(--text-m)}
+.view-btn{display:inline-flex;align-items:center;gap:6px;background:var(--maroon);color:var(--white);padding:6px 14px;border-radius:3px;font-size:.76rem;font-weight:700;letter-spacing:.5px;transition:background .2s}
+.view-btn:hover{background:var(--maroon-l)}
+.na-badge{display:inline-block;background:var(--cream-d);color:var(--text-l);padding:4px 10px;border-radius:3px;font-size:.75rem;font-weight:600}
+.upload-btn{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:var(--maroon-d);padding:6px 14px;border-radius:3px;font-size:.76rem;font-weight:800;cursor:pointer;transition:background .2s}
+.upload-btn:hover{background:var(--gold-l)}
+
+/* edit mode */
+.pd-edit-bar{background:var(--cream-d);border:2px dashed var(--gold);border-radius:8px;padding:18px 24px;margin-bottom:32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.pd-edit-bar .edit-info{font-size:.86rem;color:var(--text-m)}
+.pd-edit-bar .edit-info strong{color:var(--maroon);display:flex;align-items:center;gap:6px}
+.toggle-edit-btn{background:var(--maroon);color:var(--white);border:none;padding:10px 22px;border-radius:4px;font-size:.86rem;font-weight:700;cursor:pointer;font-family:'Nunito Sans',sans-serif;transition:background .2s;display:flex;align-items:center;gap:8px}
+.toggle-edit-btn:hover{background:var(--maroon-l)}
+.toggle-edit-btn.active{background:#1a5c1a}
+
+/* editable field styles */
+.editable-cell{outline:none;border-bottom:2px dashed var(--gold);min-width:80px;display:inline-block;cursor:text}
+.edit-mode .editable-cell{background:rgba(212,160,23,.1);border-radius:3px;padding:2px 6px}
+.edit-mode .editable-cell:focus{background:rgba(212,160,23,.2);box-shadow:0 0 0 2px var(--gold)}
+
+/* ═══════════════════════════════════════════════════════
+   ABOUT PAGE
+═══════════════════════════════════════════════════════ */
+.full-about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:60px;align-items:start}
+.about-page-img{border-radius:8px;width:100%;object-fit:cover;max-height:480px;box-shadow:var(--shadow-lg)}
+.about-p{font-size:.92rem;color:var(--text-m);line-height:1.85;margin-bottom:16px}
+
+/* ═══════════════════════════════════════════════════════
+   FACULTY TABLE
+═══════════════════════════════════════════════════════ */
+.faculty-table{width:100%;border-collapse:collapse;font-size:.87rem;margin-top:28px}
+.faculty-table th{background:var(--maroon);color:var(--white);padding:13px 16px;font-weight:700;text-align:left}
+.faculty-table td{padding:12px 16px;border-bottom:1px solid var(--border);color:var(--text-m);vertical-align:middle}
+.faculty-table tr:nth-child(even) td{background:var(--cream)}
+.faculty-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:var(--cream-d);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.1rem;color:var(--maroon-d)}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:700;letter-spacing:.5px}
+.badge-pgt{background:#e8f4fd;color:#1565c0}
+.badge-tgt{background:#e8fde8;color:#1b5e20}
+.badge-prt{background:#fdf0e8;color:#e65100}
+
+/* ═══════════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════════ */
+footer{background:var(--maroon-d);color:rgba(255,255,255,.75);padding:60px 0 0}
+.footer-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr 1.2fr;gap:40px}
+.f-brand .f-logo{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.1);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:800;color:var(--gold);margin-bottom:14px}
+.f-brand p{font-size:.84rem;line-height:1.75;max-width:280px}
+.f-socials{display:flex;gap:10px;margin-top:18px}
+.f-socials a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.65);font-size:.84rem;transition:background .2s,border-color .2s}
+.f-socials a:hover{background:var(--gold);border-color:var(--gold);color:var(--maroon-d)}
+.f-col h4{color:var(--white);font-weight:700;margin-bottom:16px;font-size:.92rem;padding-bottom:8px;border-bottom:2px solid rgba(255,255,255,.1)}
+.f-col ul{list-style:none}
+.f-col ul li{margin-bottom:9px}
+.f-col ul li a{font-size:.83rem;color:rgba(255,255,255,.65);transition:color .2s;display:flex;align-items:center;gap:6px}
+.f-col ul li a:hover{color:var(--gold-l)}
+.f-col ul li a::before{content:'›';color:var(--gold)}
+.footer-bottom{margin-top:48px;border-top:1px solid rgba(255,255,255,.1);padding:18px 0;text-align:center;font-size:.78rem;color:rgba(255,255,255,.5)}
+
+/* ═══════════════════════════════════════════════════════
+   FLOATING
+═══════════════════════════════════════════════════════ */
+.fab-btns{position:fixed;bottom:26px;right:26px;z-index:800;display:flex;flex-direction:column;gap:10px}
+.fab{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.25);transition:transform .2s;font-size:1.2rem}
+.fab:hover{transform:scale(1.12)}
+.fab-wa{background:#25d366;color:#fff}
+.fab-top{background:var(--maroon);color:var(--gold-l);font-size:1rem}
+
+/* PAGE BANNER for inner pages */
+.page-banner{background:linear-gradient(120deg,var(--maroon-d),var(--maroon));padding:44px 0;text-align:center}
+.page-banner h1{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:800;color:var(--white);margin-bottom:8px}
+.page-banner p{color:rgba(255,255,255,.75);font-size:.88rem}
+.breadcrumb{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;font-size:.79rem;color:rgba(255,255,255,.6)}
+.breadcrumb a,.breadcrumb span{color:rgba(255,255,255,.8)}
+.breadcrumb .sep{color:rgba(255,255,255,.4)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .about-grid,.full-about-grid,.admission-wrap,.contact-grid,.msg-grid,.footer-grid{grid-template-columns:1fr;gap:36px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .stat-item+.stat-item::before{display:none}
+  .infra-grid{grid-template-columns:1fr 1fr}
+  .news-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .about-ribbon{right:10px;bottom:10px}
+}
+@media(max-width:768px){
+  nav{display:none}
+  .hamb{display:flex}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:160px}
+  .g-item:nth-child(1),.g-item:nth-child(5){grid-column:span 1;grid-row:span 1}
+  .news-grid{grid-template-columns:1fr}
+  .infra-grid{grid-template-columns:1fr}
+  .slide-body{padding:0 20px}
+  .hero{height:75vh}
+  .features-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .stats-grid{grid-template-columns:1fr 1fr;gap:0}
+  .frow{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+  ★ EDITABLE SCHOOL DATA CONFIG ★
+  All website data lives here — just change the
+  values and the site updates automatically.
+═══════════════════════════════════════════ -->
+<script>
+const SCHOOL = {
+
+  /* ──── BASIC INFO ──── */
+  name:        "CLM Public School",
+  short:       "CLM",
+  tagline:     "C.B.S.E Affiliated School",
+  established: "2005",
+  affNo:       "2130XXX",           // CBSE Affiliation Number
+  schoolCode:  "XXXXX",             // CBSE School Code
+  address:     "Aimnabad, Greater Noida – 201306, Uttar Pradesh",
+  phone:       "+91-XXXXX-XXXXX",
+  phone2:      "+91-XXXXX-XXXXX",   // Admission helpline
+  email:       "info@clmpublicschool.edu.in",
+  emailPrincipal: "principal@clmpublicschool.edu.in",
+  timing:      "8:00 AM to 2:30 PM (Mon–Sat)",
+  mapEmbed:    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14028.2!2d77.50!3d28.46!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDI3JzM2LjAiTiA3N8KwMzAnMDAuMCJF!5e0!3m2!1sen!2sin!4v1234567890",
+  whatsapp:    "+91XXXXXXXXXX",
+
+  /* ──── PRINCIPAL / MANAGER ──── */
+  principal: {
+    name:  "Mr. / Mrs. [Principal Name]",
+    qual:  "M.A., B.Ed.",
+    quote: "\"Education is not the filling of a pail, but the lighting of a fire. At CLM, we kindle curiosity, courage and compassion in every learner.\"",
+    msg:   "We live in a world that demands more than academic knowledge. At CLM Public School, we believe every child deserves an environment where they can discover their unique strengths. Our dedicated faculty, modern infrastructure and value-based approach ensure holistic development — academically, socially and emotionally.",
+    photo: ""   // leave blank or put image URL
+  },
+  manager: {
+    name:  "Mr. / Mrs. [Manager Name]",
+    qual:  "M.B.A.",
+    quote: "\"We built CLM Public School not just as an institution but as a launchpad for dreams.\"",
+    msg:   "Our vision has always been to provide quality education accessible to every child. The school was founded with a commitment to excellence, equity and empowerment. We have invested in infrastructure, trained teachers and a safe campus so that every child who walks through our gates has the best possible foundation for life.",
+    photo: ""
+  },
+
+  /* ──── HERO SLIDES ──── */
+  slides: [
+    {
+      tag: "Welcome to CLM Public School",
+      h1: "Nurturing Excellence,<br>Shaping Tomorrow's Leaders",
+      p:  "A CBSE-affiliated institution in Greater Noida committed to holistic development — academic brilliance, strong character and creative potential.",
+      img: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1400&q=80"
+    },
+    {
+      tag: "Admissions Open 2025–26",
+      h1: "A Legacy of Learning<br>Since 2005",
+      p:  "Quality English-medium education from Nursery to Class XII in a safe, green and inspiring campus environment.",
+      img: "https://images.unsplash.com/photo-1544717305-2782549b5136?w=1400&q=80"
+    },
+    {
+      tag: "Beyond the Classroom",
+      h1: "Sports · Arts · Science<br>Life Skills · Values",
+      p:  "We believe every child has a unique spark. Our co-curricular programmes ensure each learner gets to shine.",
+      img: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=1400&q=80"
+    }
+  ],
+
+  /* ──── TICKER ANNOUNCEMENTS ──── */
+  ticker: [
+    "Admissions Open for Session 2025–26 — Nursery to Class IX & XI",
+    "CLM students excel in CBSE Board Examinations 2024 — 100% Pass Rate!",
+    "Annual Sports Meet: March 15, 2025 — All parents welcome",
+    "Smart Classrooms inaugurated across all wings",
+    "Parent-Teacher Meeting: Last Saturday of every month",
+  ],
+
+  /* ──── ABOUT SHORT ──── */
+  aboutShort: `CLM Public School, Aimnabad, Greater Noida is a premier CBSE-affiliated English-medium, co-educational institution offering education from Nursery to Class XII. Founded in 2005, the school is built on the foundations of Indian values, academic excellence and holistic development. Our serene, green campus is a nurturing space where young minds blossom.`,
+  aboutFull: `CLM Public School was established in 2005 with a singular mission: to provide quality, value-based education to children in the Greater Noida region. Affiliated to the Central Board of Secondary Education (CBSE) under the 10+2 scheme, the school follows a progressive, English-medium, co-educational model rooted in Indian culture and traditions.\n\nOur modern campus in Aimnabad is equipped with smart classrooms, well-stocked library, fully-equipped science and computer laboratories, a spacious playground and dedicated activity rooms. We believe that education transcends textbooks — our curriculum is enriched with sports, performing arts, yoga, life skills, clubs and community service programmes.\n\nThe school is governed by a transparent Managing Committee committed to quality and accountability. Regular parent-teacher interaction, a robust feedback mechanism and student-centred policies ensure every child's wellbeing and progress.`,
+
+  /* ──── FEATURES ──── */
+  features: [
+    "CBSE Affiliated (Nursery to Class XII)",
+    "English Medium Co-educational School",
+    "Experienced & Caring Faculty",
+    "Smart Interactive Classrooms",
+    "Fully Equipped Science Labs",
+    "Library with 8,000+ Books",
+    "Safe & CCTV-Monitored Campus",
+    "Transport Facility Available",
+  ],
+
+  /* ──── STATS ──── */
+  stats: [
+    { num: "1200+", label: "Students Enrolled" },
+    { num: "65+",   label: "Expert Faculty" },
+    { num: "20+",   label: "Years of Excellence" },
+    { num: "150+",  label: "Awards & Accolades" },
+  ],
+
+  /* ──── INFRASTRUCTURE ──── */
+  infra: [
+    { name: "Biology Laboratory",  img: "https://images.unsplash.com/photo-1532094349884-543559b1f691?w=600&q=80", icon: "fa-flask" },
+    { name: "Smart Classrooms",    img: "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&q=80", icon: "fa-chalkboard-teacher" },
+    { name: "Computer Laboratory", img: "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&q=80", icon: "fa-laptop" },
+    { name: "School Ground",       img: "https://images.unsplash.com/photo-1577896851231-70ef18881754?w=600&q=80", icon: "fa-futbol" },
+    { name: "Library",             img: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=600&q=80", icon: "fa-book" },
+    { name: "Chemistry Lab",       img: "https://images.unsplash.com/photo-1532187643603-ba119ca4109e?w=600&q=80", icon: "fa-atom" },
+  ],
+
+  /* ──── NEWS & EVENTS ──── */
+  news: [
+    {
+      date: "February 2025",
+      title: "Annual Day Celebration 2025",
+      body: "Students dazzled audiences with spectacular performances in music, dance and drama at the grand Annual Day function.",
+      img: "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=500&q=80"
+    },
+    {
+      date: "January 2025",
+      title: "Inter-School Science Exhibition",
+      body: "CLM students bagged first place at the district-level Science Fair with an innovative renewable energy project.",
+      img: "https://images.unsplash.com/photo-1596496181871-9681eacf9764?w=500&q=80"
+    },
+    {
+      date: "December 2024",
+      title: "Annual Sports Meet",
+      body: "A spirited sports meet showcased the athletic talent and team spirit of CLM students across all age groups.",
+      img: "https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=500&q=80"
+    },
+  ],
+
+  /* ──── GALLERY ──── */
+  gallery: [
+    { src: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=800&q=80", alt: "School Campus" },
+    { src: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=500&q=80", alt: "Students Learning" },
+    { src: "https://images.unsplash.com/photo-1567057419565-4349c49d8a04?w=500&q=80", alt: "Science Lab" },
+    { src: "https://images.unsplash.com/photo-1477281765962-ef34e8bb0967?w=500&q=80", alt: "Sports" },
+    { src: "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=800&q=80", alt: "Library" },
+    { src: "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=500&q=80", alt: "Classroom" },
+    { src: "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=500&q=80", alt: "Events" },
+    { src: "https://images.unsplash.com/photo-1544717305-2782549b5136?w=500&q=80", alt: "Assembly" },
+  ],
+
+  /* ════════════════════════════════════════
+     ★ PUBLIC DISCLOSURE — CBSE MANDATORY ★
+  ════════════════════════════════════════ */
+  disclosure: {
+
+    /* A: General Information */
+    generalInfo: [
+      { sno:"1", info:"NAME OF THE SCHOOL",                  detail:"CLM PUBLIC SCHOOL" },
+      { sno:"2", info:"AFFILIATION NO. (IF APPLICABLE)",     detail:"2130XXX" },
+      { sno:"3", info:"SCHOOL CODE (IF APPLICABLE)",         detail:"XXXXX" },
+      { sno:"4", info:"COMPLETE ADDRESS WITH PIN CODE",      detail:"Aimnabad, Greater Noida – 201306, Uttar Pradesh" },
+      { sno:"5", info:"PRINCIPAL NAME & QUALIFICATION",      detail:"[Principal Name] — M.A., B.Ed." },
+      { sno:"6", info:"SCHOOL EMAIL ID",                     detail:"info@clmpublicschool.edu.in" },
+      { sno:"7", info:"CONTACT DETAILS (LANDLINE / MOBILE)", detail:"+91-XXXXX-XXXXX" },
+    ],
+
+    /* B: Documents & Information */
+    documents: [
+      { sno:"1", doc:"COPIES OF AFFILIATION / UPGRADATION LETTER AND RECENT EXTENSION OF AFFILIATION, IF ANY",       link:"" },
+      { sno:"2", doc:"COPIES OF SOCIETIES / TRUST / COMPANY REGISTRATION / RENEWAL CERTIFICATE, AS APPLICABLE",       link:"" },
+      { sno:"3", doc:"COPY OF NO OBJECTION CERTIFICATE (NOC) ISSUED, IF APPLICABLE, BY THE STATE GOVT./UT",           link:"" },
+      { sno:"4", doc:"COPIES OF RECOGNITION CERTIFICATE UNDER RTE ACT, 2009, AND IT'S RENEWAL IF APPLICABLE",        link:"" },
+      { sno:"5", doc:"COPY OF VALID BUILDING SAFETY CERTIFICATE AS PER THE NATIONAL BUILDING CODE",                   link:"" },
+      { sno:"6", doc:"COPY OF VALID FIRE SAFETY CERTIFICATE ISSUED BY THE COMPETENT AUTHORITY",                       link:"" },
+      { sno:"7", doc:"COPY OF THE DEO CERTIFICATE SUBMITTED BY THE SCHOOL FOR AFFILIATION / UPGRADATION / EXTENSION OR SELF CERTIFICATION BY SCHOOL", link:"" },
+      { sno:"8", doc:"COPIES OF VALID WATER, HEALTH AND SANITATION CERTIFICATES",                                     link:"" },
+      { sno:"9", doc:"LIST OF CBSE TEACHERS' OFFLINE TRAINING FOR THE SESSION 2024-25",                               link:"" },
+    ],
+
+    /* C: Result & Academics */
+    results: [
+      { sno:"1", doc:"FEE STRUCTURE OF THE SCHOOL",                                link:"" },
+      { sno:"2", doc:"ANNUAL ACADEMIC CALENDAR",                                   link:"" },
+      { sno:"3", doc:"EXAM CALENDAR 2025–26",                                      link:"" },
+      { sno:"4", doc:"LIST OF SCHOOL MANAGEMENT COMMITTEE (SMC)",                  link:"" },
+      { sno:"5", doc:"LIST OF PARENTS TEACHERS ASSOCIATION (PTA) MEMBERS",        link:"" },
+      { sno:"6", doc:"LAST THREE-YEAR RESULT OF THE BOARD EXAMINATION AS PER APPLICABILITY", link:"" },
+    ],
+
+    /* D: Staff (Teaching) */
+    staff: [
+      { sno:"1", info:"PRINCIPAL",                          number:"",   names:"" },
+      { sno:"2", info:"VICE PRINCIPAL",                     number:"",   names:"" },
+      { sno:"3", info:"HEADMISTRESS / HEADMASTER",          number:"",   names:"" },
+      { sno:"4", info:"TOTAL NO. OF TEACHERS",              number:"",   names:"" },
+      { sno:" ", info:"— PGT",                              number:"",   names:"" },
+      { sno:" ", info:"— TGT",                              number:"",   names:"" },
+      { sno:" ", info:"— PRT",                              number:"",   names:"" },
+      { sno:"5", info:"TEACHERS SECTION RATIO",             number:"",   names:"" },
+      { sno:"6", info:"DETAILS OF SPECIAL EDUCATOR",        number:"",   names:"" },
+      { sno:"7", info:"DETAILS OF COUNSELLOR & WELLNESS TEACHER", number:"", names:"" },
+    ],
+
+    /* E: School Infrastructure */
+    infrastructure: [
+      { sno:"1", info:"TOTAL CAMPUS AREA OF THE SCHOOL (IN SQR MTR)",                detail:"" },
+      { sno:"2", info:"NO. AND SIZE OF THE CLASSROOMS (IN SQR MTR)",                 detail:"" },
+      { sno:"3", info:"NO. AND SIZE OF LABORATORIES INCLUDING COMPUTER LABS (IN SQR MTR)", detail:"" },
+      { sno:"4", info:"NO. AND SIZE OF LIBRARY (IN SQR MTR)",                        detail:"" },
+      { sno:"5", info:"INTERNET FACILITY (YES / NO)",                                detail:"" },
+      { sno:"6", info:"NO. OF GIRLS TOILETS",                                        detail:"" },
+      { sno:"7", info:"NO. OF BOYS TOILETS",                                         detail:"" },
+      { sno:"8", info:"NO. OF CWSN TOILETS",                                         detail:"" },
+      { sno:"9", info:"LINK OF YOUTUBE VIDEO OF THE SCHOOL INFRASTRUCTURE INSPECTION",detail:"" },
+    ],
+  },
+
+  /* ──── FACULTY LIST ──── */
+  faculty: [
+    { name:"[Faculty Name]", desig:"Principal", dept:"Administration", qual:"M.A., B.Ed.",  type:"PGT" },
+    { name:"[Faculty Name]", desig:"Vice Principal", dept:"Administration", qual:"M.Sc., B.Ed.", type:"PGT" },
+    { name:"[Faculty Name]", desig:"PGT Mathematics", dept:"Mathematics", qual:"M.Sc. (Maths)", type:"PGT" },
+    { name:"[Faculty Name]", desig:"PGT Physics",     dept:"Science",     qual:"M.Sc. (Physics)", type:"PGT" },
+    { name:"[Faculty Name]", desig:"TGT English",     dept:"English",     qual:"M.A. (English), B.Ed.", type:"TGT" },
+    { name:"[Faculty Name]", desig:"TGT Hindi",       dept:"Hindi",       qual:"M.A. (Hindi), B.Ed.",   type:"TGT" },
+    { name:"[Faculty Name]", desig:"PRT Class III",   dept:"Primary",     qual:"B.A., B.Ed.", type:"PRT" },
+    { name:"[Faculty Name]", desig:"PRT Class IV",    dept:"Primary",     qual:"B.A., D.Ed.", type:"PRT" },
+  ],
+
+  /* ──── FEE STRUCTURE ──── */
+  feeStructure: [
+    { cls:"Nursery / LKG / UKG",   admissionFee:"₹ XXXXX", tuition:"₹ XXXX/month", annual:"₹ XXXX" },
+    { cls:"Class I – V",           admissionFee:"₹ XXXXX", tuition:"₹ XXXX/month", annual:"₹ XXXX" },
+    { cls:"Class VI – VIII",       admissionFee:"₹ XXXXX", tuition:"₹ XXXX/month", annual:"₹ XXXX" },
+    { cls:"Class IX – X",          admissionFee:"₹ XXXXX", tuition:"₹ XXXX/month", annual:"₹ XXXX" },
+    { cls:"Class XI – XII (Sci)",  admissionFee:"₹ XXXXX", tuition:"₹ XXXX/month", annual:"₹ XXXX" },
+    { cls:"Class XI – XII (Com)",  admissionFee:"₹ XXXXX", tuition:"₹ XXXX/month", annual:"₹ XXXX" },
+    { cls:"Class XI – XII (Arts)", admissionFee:"₹ XXXXX", tuition:"₹ XXXX/month", annual:"₹ XXXX" },
+  ],
+};
+</script>
+
+<!-- ─────────────────── TOP BAR ─────────────────── -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="t-left">
+      <span><i class="fa fa-phone"></i> <span id="tb-phone"></span></span>
+      <span><i class="fa fa-envelope"></i> <span id="tb-email"></span></span>
+      <span><i class="fa fa-map-marker-alt"></i> <span id="tb-addr"></span></span>
+    </div>
+    <div class="t-right" style="display:flex;gap:14px;align-items:center">
+      <a href="#" onclick="nav('admission');return false" class="t-btn"><i class="fa fa-edit"></i> Apply Now</a>
+      <a href="#" style="color:rgba(255,255,255,.75);font-size:.8rem"><i class="fa fa-clock"></i> <span id="tb-time"></span></a>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────────── HEADER ─────────────────── -->
+<header>
+  <div class="header-wrap">
+    <div class="logo-area" onclick="nav('home')">
+      <div class="logo-crest"><span id="hdr-short"></span></div>
+      <div class="logo-text">
+        <div class="sname" id="hdr-name"></div>
+        <div class="stag" id="hdr-tag"></div>
+        <div class="saddr" id="hdr-addr"></div>
+      </div>
+    </div>
+    <nav>
+      <ul class="nav-ul">
+        <li class="active"><a href="#" onclick="nav('home');return false">Home</a></li>
+        <li>
+          <a href="#">About Us ▾</a>
+          <ul class="drop">
+            <li><a href="#" onclick="nav('about');return false">About CLM</a></li>
+            <li>
+              <a href="#">Messages ▾</a>
+              <ul class="sub-drop">
+                <li><a href="#" onclick="nav('manager');return false">Manager's Desk</a></li>
+                <li><a href="#" onclick="nav('principal');return false">Principal's Desk</a></li>
+              </ul>
+            </li>
+            <li><a href="#" onclick="nav('auditor');return false">Auditor Report</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#">Our Team ▾</a>
+          <ul class="drop">
+            <li><a href="#" onclick="nav('faculty');return false">Faculties</a></li>
+            <li><a href="#" onclick="nav('staff');return false">Staff &amp; Admin</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#">Academics ▾</a>
+          <ul class="drop">
+            <li><a href="#" onclick="nav('infrastructure');return false">Infrastructure</a></li>
+            <li><a href="#" onclick="nav('fee');return false">Fee Structure</a></li>
+            <li><a href="#" onclick="nav('calendar');return false">Academic Calendar</a></li>
+            <li><a href="#" onclick="nav('rules');return false">Rules &amp; Regulations</a></li>
+            <li><a href="#" onclick="nav('tc');return false">TC &amp; Withdrawal</a></li>
+          </ul>
+        </li>
+        <li><a href="#" onclick="nav('admission');return false">Admission</a></li>
+        <li><a href="#" onclick="nav('news');return false">News &amp; Events</a></li>
+        <li><a href="#" onclick="nav('disclosure');return false" style="color:var(--maroon);font-weight:700">Public Disclosure</a></li>
+        <li><a href="#" onclick="nav('gallery');return false">Gallery</a></li>
+        <li><a href="#" onclick="nav('contact');return false" class="nav-cta">Contact Us</a></li>
+      </ul>
+    </nav>
+    <div class="hamb" id="hamb" onclick="openDrawer()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<!-- ─────────────────── MOBILE DRAWER ─────────────────── -->
+<div class="mob-overlay" id="mob-ov" onclick="closeDrawer()"></div>
+<div class="mob-drawer" id="mob-drawer">
+  <div class="mob-close" onclick="closeDrawer()"><i class="fa fa-times"></i></div>
+  <ul class="mob-ul">
+    <li><a href="#" onclick="nav('home');closeDrawer();return false">Home</a></li>
+    <li><a href="#" onclick="nav('about');closeDrawer();return false">About Us</a></li>
+    <li><a href="#" onclick="nav('principal');closeDrawer();return false">Principal's Desk</a></li>
+    <li><a href="#" onclick="nav('manager');closeDrawer();return false">Manager's Desk</a></li>
+    <li><a href="#" onclick="nav('faculty');closeDrawer();return false">Faculties</a></li>
+    <li><a href="#" onclick="nav('infrastructure');closeDrawer();return false">Infrastructure</a></li>
+    <li><a href="#" onclick="nav('fee');closeDrawer();return false">Fee Structure</a></li>
+    <li><a href="#" onclick="nav('admission');closeDrawer();return false">Admission</a></li>
+    <li><a href="#" onclick="nav('news');closeDrawer();return false">News &amp; Events</a></li>
+    <li><a href="#" onclick="nav('disclosure');closeDrawer();return false">Public Disclosure</a></li>
+    <li><a href="#" onclick="nav('gallery');closeDrawer();return false">Gallery</a></li>
+    <li><a href="#" onclick="nav('contact');closeDrawer();return false">Contact Us</a></li>
+  </ul>
+</div>
+
+<!-- ════════════════════════════════════════════
+  ██ PAGE: HOME
+════════════════════════════════════════════ -->
+<div class="page-section active" id="pg-home">
+
+  <!-- Hero -->
+  <div class="hero" id="hero"></div>
+
+  <!-- Ticker -->
+  <div class="ticker"><div class="ticker-in" id="ticker-container"></div></div>
+
+  <!-- About Snippet -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-img-wrap">
+          <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=720&q=80" class="about-img" alt="CLM School Campus"/>
+          <div class="about-ribbon">
+            <div class="big" id="home-est"></div>
+            <div class="sm">Years of Excellence</div>
+          </div>
+        </div>
+        <div>
+          <div class="sec-label">About CLM Public School</div>
+          <h2 class="sec-title">Building <em>Bright Futures</em><br>Since Day One</h2>
+          <div class="divider"></div>
+          <p id="home-about-text" style="font-size:.93rem;color:var(--text-m);line-height:1.85;margin-bottom:20px"></p>
+          <div class="features-grid" id="home-features"></div>
+          <a href="#" onclick="nav('about');return false" class="btn-gold" style="display:inline-flex;margin-top:28px">Read More <i class="fa fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats-band">
+    <div class="wrap">
+      <div class="stats-grid" id="home-stats"></div>
+    </div>
+  </div>
+
+  <!-- Infrastructure -->
+  <section class="sec bg-cream">
+    <div class="wrap">
+      <div class="center-head">
+        <div class="sec-label">Campus Facilities</div>
+        <h2 class="sec-title">Our <em>Infrastructure</em></h2>
+        <div class="divider center"></div>
+      </div>
+      <div class="infra-grid" id="home-infra"></div>
+      <div style="text-align:center;margin-top:32px">
+        <a href="#" onclick="nav('infrastructure');return false" class="btn-gold">View All Facilities <i class="fa fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Messages -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="center-head">
+        <div class="sec-label">Leadership</div>
+        <h2 class="sec-title">Messages from Our <em>Leadership</em></h2>
+        <div class="divider center"></div>
+      </div>
+      <div class="msg-grid" style="margin-top:36px" id="home-msgs"></div>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section class="sec bg-cream">
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:0">
+        <div>
+          <div class="sec-label">What's Happening</div>
+          <h2 class="sec-title">News &amp; <em>Events</em></h2>
+          <div class="divider"></div>
+        </div>
+        <a href="#" onclick="nav('news');return false" class="btn-gold" style="margin-bottom:28px">View All <i class="fa fa-arrow-right"></i></a>
+      </div>
+      <div class="news-grid" id="home-news"></div>
+    </div>
+  </section>
+
+  <!-- Gallery Teaser -->
+  <section class="sec">
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:0">
+        <div>
+          <div class="sec-label">Campus Life</div>
+          <h2 class="sec-title">Photo <em>Gallery</em></h2>
+          <div class="divider"></div>
+        </div>
+        <a href="#" onclick="nav('gallery');return false" class="btn-gold" style="margin-bottom:28px">View All <i class="fa fa-arrow-right"></i></a>
+      </div>
+      <div class="gallery-grid" id="home-gallery"></div>
+    </div>
+  </section>
+
+  <!-- Admission CTA Banner -->
+  <section style="background:linear-gradient(110deg,var(--gold) 0%,var(--gold-l) 100%);padding:60px 0">
+    <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
+      <div>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:800;color:var(--maroon-d)">Admissions Open for Session 2025–26</h2>
+        <p style="color:rgba(91,16,16,.75);margin-top:8px;font-size:.95rem">Limited seats available — give your child the foundation they deserve.</p>
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <a href="#" onclick="nav('admission');return false" style="background:var(--maroon);color:var(--white);font-weight:800;padding:14px 30px;border-radius:4px;font-size:.9rem;display:inline-flex;align-items:center;gap:8px"><i class="fa fa-pen"></i> Apply Online</a>
+        <a href="tel:+91XXXXXXXXXX" style="background:var(--maroon-d);color:var(--white);font-weight:700;padding:14px 30px;border-radius:4px;font-size:.9rem;display:inline-flex;align-items:center;gap:8px"><i class="fa fa-phone"></i> Call Now</a>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /home -->
+
+<!-- ════════════════════════════════════════════
+  ██ PAGE: ABOUT
+════════════════════════════════════════════ -->
+<div class="page-section" id="pg-about">
+  <div class="page-banner">
+    <h1>About CLM Public School</h1>
+    <div class="breadcrumb"><a href="#" onclick="nav('home');return false">Home</a><span class="sep">›</span><span>About Us</span></div>
+  </div>
+  <section class="sec">
+    <div class="wrap">
+      <div class="full-about-grid">
+        <div>
+          <div class="sec-label">Our Story</div>
+          <h2 class="sec-title"><em>Excellence</em> in Education</h2>
+          <div class="divider"></div>
+          <div id="about-full-text"></div>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=80" class="about-page-img" alt="Campus"/>
+          <div style="background:var(--cream);border-left:4px solid var(--gold);padding:20px 24px;border-radius:0 6px 6px 0;margin-top:24px">
+            <h4 style="font-family:'Cormorant Garamond',serif;color:var(--maroon-d);font-size:1.2rem;margin-bottom:12px">Quick Facts</h4>
+            <table style="width:100%;font-size:.87rem;border-collapse:collapse">
+              <tr><td style="padding:6px 0;color:var(--text-l);font-weight:600">Established</td><td id="about-est" style="color:var(--text-m);font-weight:700"></td></tr>
+              <tr><td style="padding:6px 0;color:var(--text-l);font-weight:600;border-top:1px solid var(--border)">Affiliation</td><td style="color:var(--text-m);font-weight:700">CBSE, New Delhi</td></tr>
+              <tr><td style="padding:6px 0;color:var(--text-l);font-weight:600;border-top:1px solid var(--border)">Affiliation No.</td><td id="about-affno" style="color:var(--text-m);font-weight:700"></td></tr>
+              <tr><td style="padding:6px 0;color:var(--text-l);font-weight:600;border-top:1px solid var(--border)">School Code</td><td id="about-code" style="color:var(--text-m);font-weight:700"></td></tr>
+              <tr><td style="padding:6px 0;color:var(--text-l);font-weight:600;border-top:1px solid var(--border)">Medium</td><td style="color:var(--text-m);font-weight:700">English</td></tr>
+              <tr><td style="padding:6px 0;color:var(--text-l);font-weight:600;border-top:1px solid var(--border)">Classes</td><td style="color:var(--text-m);font-weight:700">Nursery to XII</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════════════════════════════════════
+  ██ PAGE: PRINCIPAL / MANAGER (reused template)
+════════════════════════════════════════════ -->
+<div class="page-section" id="pg-principal">
+  <div class="page-banner"><h1 id="msg-page-title">Principal's Message</h1>
+    <div class="breadcrumb"><a href="#" onclick="nav('home');return false">Home</a><span class="sep">›</span><span id="msg-bc">Principal's Desk</span></div>
+  </div>
+  <section class="sec"><div class="wrap" id="msg-page-content"></div></section>
+</div>
+<div class="page-section" id="pg-manager">
+  <div class="page-banner"><h1>Manager's Message</h1>
+    <div class="breadcrumb"><a href="#" onclick="nav('home');return false">Home</a><span class="sep">›</span><span>Manager's Desk</span></div>
+  </div>
+  <section class="sec"><div class="wrap" id="msg-manager-content"></div></section>
+</div>
+
+<!-- ════════════════════════════════════════════
+  ██ PAGE: FACULTY
+════════════════════════════════════════════ -->
+<div class="page-section" id="pg-faculty">
+  <div class="page-banner"><h1>Our Faculty</h1>
+    <div class="breadcrumb"><a href="#" onclick="nav('home');return false">Home</a><span class="sep">›</span><span>Faculties</span></div>
+  </div>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-label">Our Team</div>
+      <h2 class="sec-title">Dedicated <em>Educators</em></h2>
+      <div class="divider"></div>
+      <div style="overflow-x:auto;border-radius:6px;box-shadow:var(--shadow)">
+        <table class="faculty-table">
+          <thead>
+            <tr>
+              <th>S.No.</th>
+              <th>Name</th>
+              <th>Designation</th>
+              <th>Department</th>
+              <th>Qualification</th>
+              <th>Category</th>
+            </tr>
+          </thead>
+          <tbody id="faculty-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════════════════════════════════════
+  ██ PAGE: INFRASTRUCTURE
+════════════════════════════════════════════ -->
+<div class="page-section" id="pg-infrastructure">
+  <div class="page-banner"><h1>School Infrastructure</h1>
+    <div class="breadcrumb"><a href="#" onclick="nav('home');return false">Home</a><span class="sep">›</span><span>Infrastructure</span></div>
+  </div>
+  <section class="sec">
+    <div class="wrap">
+      <div class="center-head"><div class="sec-label">World-Class Facilities</div>
+        <h2 class="sec-title">Our <em>Campus</em></h2><div class="divider center"></div>
+      </div>
+      <div class="infra-grid" id="infra-full-grid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════════════════════════════════════
+  ██ PAGE: FEE STRUCTURE
+════════════════════════════════════════════ -->
+<div class="page-section" id="pg-fee">
+  <div class="page-banner"><h1>Fee Structure</h1>
+    <div class="breadcrumb"><a href="#" onclick="nav('home');return false">Home</a><span class="sep">›</span><span>Fee Structure</span></div>
+  </div>
+  <section class="sec">
+    <div class="wrap">
+      <p style="color:var(--text-m);font-size:.88rem;background:var(--cream-d);padding:14px 18px;border-left:4px solid var(--gold);border-radius:4px;margin-bottom:28px"><i class="fa fa-info-circle" style="color:var(--maroon)"></i> &nbsp;Fee details below are indicative. Please contact the school office for the latest confirmed fee schedule.</p>
+      <div style="overflow-x:auto;border-radius:6px;box-shadow:var(--shadow)">
+        <table class="pd-table">
+          <thead>
+            <tr>
+              <th>S.No.</th><th>Class / Grade</th><th>Admission / Registration Fee</th><th>Tuition Fee</th><th>Annual Charges</th>
+            </tr>
+          </thead>
+          <tbody id="fee-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════════════════════════════════════
+  ██ PAGE: ADMISSION
+════════════════════════════════════════════ -->
+<div class="page-section" id="pg-admission">
+  <div class="page-banner"><h1>Admission Enquiry</h1>
+    <div class="breadcrumb"><a href="#" onclick="nav('home');return false">Home</a><span class="sep">›</span><span>Admission</span></div>
+  </div>
+  <section class="sec">
+    <div class="wrap">
+      <div class="admission-wrap">
+        <div class="admission-info">
+          <div class="sec-label">Session 2025–26</div>
+          <h2>Join the CLM Family</h2>
+          <div class="divider"></div>
+          <p style="color:var(--text-m);font-size:.9rem;line-height:1.8">Admissions are currently open for Nursery to Class IX and Class XI. We welcome applications from motivated students who wish to be part of our vibrant learning community.</p>
+          <ul class="adm-points">
+            <li><i class="fa fa-check-circle"></i> Age-appropriate entry criteria as per CBSE norms</li>
+            <li><i class="fa fa-check-circle"></i> Documents required: Birth Certificate, Previous Year Report Card, Aadhaar Card</li>
+            <li><i class="fa fa-check-circle"></i> Admission form available at school office &amp; online</li>
+            <li><i class="fa fa-check-circle"></i> Interaction / entrance assessment for Classes VI and above</li>
+            <li><i class="fa fa-check-circle"></i> Transport facility available for select routes</li>
+          </ul>
+          <div style="background:var(--cream);border-left:4px solid var(--maroon);padding:18px 20px;border-radius:0 6px 6px 0;margin-top:20px">
+            <p style="font-weight:700;color:var(--maroon-d);font-size:.9rem"><i class="fa fa-phone"></i> &nbsp;Admission Helpline</p>
+            <p style="font-size:1.1rem;font-weight:800;color:var(--maroon);margin-top:4px" id="adm-phone"></p>
+          </div>
+        </div>
+        <div class="form-box">
+          <h3>Enquiry Form</h3>
+          <div class="frow">
+            <div class="fg"><label>Parent / Guardian Name *</label><input type="text" placeholder="Full Name"/></div>
+            <div class="fg"><label>Mobile Number *</label><input type="tel" placeholder="+91-XXXXXXXXXX"/></div>
+          </div>
+          <div class="fg"><label>Email Address</label><input type="email" placeholder="email@example.com"/></div>
+          <div class="frow">
+            <div class="fg"><label>Student Name *</label><input type="text" placeholder="Child's Name"/></div>
+            <div class="fg"><label>Date of Birth</label><input type="date"/></div>
+          </div>
+          <div class="frow">
+            <div class="fg"><label>Class Seeking Admission *</label>
+              <select>
+                <option value="">Select Class</option>
+                <option>Nursery</option><option>LKG</option><option>UKG</option>
+                <option>Class I</option><option>Class II</option><option>Class III</option>
+                <option>Class IV</option><option>Class V</option><option>Class VI</option>
+                <option>Class VII</option><option>Class VIII</option><option>Class IX</option>
+                <option>Class X</option><option>Class XI</option><option>Class XII</option>
+              </select>
+            </div>
+            <div class="fg"><label>Last School Attended</label><input type="text" placeholder="School Name (if any)"/></div>
+          </div>
+          <div class="fg"><label>Message / Query</label><textarea placeholder="Any specific questions or requirements…"></textarea></div>
+          <button class="btn-submit" onclick="submitForm(event)">Submit Enquiry &nbsp;<i class="fa fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════════════════════════════════════
+  ██ PAGE: NEWS & EVENTS
+════════════════════════════════════════════ -->
+<div class="page-section" id="pg-news">
+  <div class="page-banner"><h1>News &amp; Events</h1>
+    <div class="breadcrumb"><a href="#" onclick="nav('home');return false">Home</a><span class="sep">›</span><span>News &amp; Events</span></div>
+  </div>
+  <section class="sec">
+    <div class="wrap"><div class="news-grid" id="news-full-grid"></div></div>
+  </section>
+</div>
+
+<!-- ════════════════════════════════════════════
+  ██ PAGE: GALLERY
+════════════════════════════════════════════ -->
+<div class="page-section" id="pg-gallery">
+  <div class="page-banner"><h1>Photo Gallery</h1>
+    <div class="breadcrumb"><a href="#" onclick="nav('home');return false">Home</a><span class="sep">›</span><span>Gallery</span></div>
+  </div>
+  <section class="sec">
+    <div class="wrap">
+      <div class="gallery-grid" id="gallery-full-grid" style="grid-auto-rows:220px"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════════════════════════════════════
+  ██ PAGE: CONTACT
+════════════════════════════════════════════ -->
+<div class="page-section" id="pg-contact">
+  <div class="page-banner"><h1>Contact Us</h1>
+    <div class="breadcrumb"><a href="#" onclick="nav('home');return false">Home</a><span class="sep">›</span><span>Contact</span></div>
+  </div>
+  <section class="sec">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div>
+          <div class="sec-label">Get in Touch</div>
+          <h2 class="sec-title">We'd Love to <em>Hear</em> from You</h2>
+          <div class="divider"></div>
+          <div class="ci"><div class="ci-ico"><i class="fa fa-map-marker-alt"></i></div>
+            <div><div class="ci-lbl">Address</div><div class="ci-val" id="c-addr"></div></div>
+          </div>
+          <div class="ci"><div class="ci-ico"><i class="fa fa-phone"></i></div>
+            <div><div class="ci-lbl">Phone</div><div class="ci-val" id="c-phone"></div></div>
+          </div>
+          <div class="ci"><div class="ci-ico"><i class="fa fa-envelope"></i></div>
+            <div><div class="ci-lbl">Email</div><div class="ci-val" id="c-email"></div></div>
+          </div>
+          <div class="ci"><div class="ci-ico"><i class="fa fa-clock"></i></div>
+            <div><div class="ci-lbl">School Hours</div><div class="ci-val" id="c-time"></div></div>
+          </div>
+          <div style="margin-top:20px;border-radius:8px;overflow:hidden;box-shadow:var(--shadow)">
+            <iframe id="c-map" width="100%" height="220" style="border:0;display:block" allowfullscreen loading="lazy" title="School Location"></iframe>
+          </div>
+        </div>
+        <div class="form-box">
+          <h3>Send a Message</h3>
+          <div class="fg"><label>Your Name *</label><input type="text" placeholder="Full Name"/></div>
+          <div class="fg"><label>Mobile *</label><input type="tel" placeholder="+91-XXXXXXXXXX"/></div>
+          <div class="fg"><label>Email</label><input type="email" placeholder="email@example.com"/></div>
+          <div class="fg"><label>Subject</label><input type="text" placeholder="Subject of your message"/></div>
+          <div class="fg"><label>Message *</label><textarea placeholder="Your message…"></textarea></div>
+          <button class="btn-submit" onclick="submitForm(event)">Send Message &nbsp;<i class="fa fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════════════════════════════════════
+  ██ PAGE: PUBLIC DISCLOSURE (CBSE MANDATORY)
+════════════════════════════════════════════ -->
+<div class="page-section" id="pg-disclosure">
+  <div class="pd-hero">
+    <h1>Mandatory Public Disclosure</h1>
+    <p>As per CBSE Affiliation Bye-Laws 2018 — All information is mandatory to display</p>
+    <div class="pd-breadcrumb">
+      <a href="#" onclick="nav('home');return false">Home</a>
+      <span>›</span><span>Public Disclosure</span>
+    </div>
+  </div>
+
+  <div class="pd-body">
+    <div class="wrap">
+
+      <!-- EDIT MODE TOGGLE BAR -->
+      <div class="pd-edit-bar">
+        <div class="edit-info">
+          <strong><i class="fa fa-pencil-alt"></i> Edit Mode Available</strong>
+          <span>Click "Enable Editing" to update any field directly on the page. Click cells to type, and use "Save Changes" to download updated config.</span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="toggle-edit-btn" id="toggle-edit-btn" onclick="toggleEdit()">
+            <i class="fa fa-unlock"></i> Enable Editing
+          </button>
+          <button class="toggle-edit-btn" style="background:#1a5c1a" onclick="exportConfig()">
+            <i class="fa fa-download"></i> Export Config
+          </button>
+        </div>
+      </div>
+
+      <!-- ── A: GENERAL INFORMATION ── -->
+      <div class="pd-section">
+        <div class="pd-section-head">
+          <div class="pd-letter">A</div>
+          <div><div class="pd-title">General Information</div><div class="pd-subtitle">Basic school identification details as per CBSE records</div></div>
+        </div>
+        <div class="pd-table-wrap">
+          <table class="pd-table" id="pd-table-a">
+            <thead><tr><th class="sno">S.No.</th><th class="info-col">Information</th><th class="detail-col">Details</th></tr></thead>
+            <tbody id="pd-a-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── B: DOCUMENTS ── -->
+      <div class="pd-section">
+        <div class="pd-section-head">
+          <div class="pd-letter">B</div>
+          <div><div class="pd-title">Documents &amp; Information</div><div class="pd-subtitle">Mandatory certificates and documents for CBSE compliance</div></div>
+        </div>
+        <div class="pd-table-wrap">
+          <table class="pd-table" id="pd-table-b">
+            <thead><tr><th class="sno">S.No.</th><th class="info-col">Documents / Information</th><th style="width:180px">Upload / View Document</th></tr></thead>
+            <tbody id="pd-b-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── C: RESULTS & ACADEMICS ── -->
+      <div class="pd-section">
+        <div class="pd-section-head">
+          <div class="pd-letter">C</div>
+          <div><div class="pd-title">Result &amp; Academics</div><div class="pd-subtitle">Academic documents, fee structure, calendars and board results</div></div>
+        </div>
+        <div class="pd-table-wrap">
+          <table class="pd-table" id="pd-table-c">
+            <thead><tr><th class="sno">S.No.</th><th class="info-col">Documents / Information</th><th style="width:180px">Upload / View Document</th></tr></thead>
+            <tbody id="pd-c-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── D: STAFF ── -->
+      <div class="pd-section">
+        <div class="pd-section-head">
+          <div class="pd-letter">D</div>
+          <div><div class="pd-title">Staff (Teaching)</div><div class="pd-subtitle">Details of teaching staff as per CBSE requirement</div></div>
+        </div>
+        <div class="pd-table-wrap">
+          <table class="pd-table" id="pd-table-d">
+            <thead><tr><th class="sno">S.No.</th><th class="info-col">Information</th><th style="width:140px">Number / Strength</th><th>Names &amp; Qualifications</th></tr></thead>
+            <tbody id="pd-d-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── E: INFRASTRUCTURE ── -->
+      <div class="pd-section">
+        <div class="pd-section-head">
+          <div class="pd-letter">E</div>
+          <div><div class="pd-title">School Infrastructure</div><div class="pd-subtitle">Physical infrastructure details as verified by CBSE inspectors</div></div>
+        </div>
+        <div class="pd-table-wrap">
+          <table class="pd-table" id="pd-table-e">
+            <thead><tr><th class="sno">S.No.</th><th class="info-col">Information</th><th class="detail-col">Details</th></tr></thead>
+            <tbody id="pd-e-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Disclaimer -->
+      <div style="background:var(--cream);border:1px solid var(--border);border-radius:6px;padding:20px 24px;font-size:.84rem;color:var(--text-m);line-height:1.7">
+        <strong style="color:var(--maroon-d)"><i class="fa fa-info-circle"></i> Disclaimer:</strong>
+        The above information is furnished in compliance with CBSE Affiliation Bye-Laws 2018. The school takes full responsibility for the accuracy of the data provided. For queries or clarifications, please contact the school administration.
+      </div>
+
+    </div>
+  </div>
+</div><!-- /disclosure -->
+
+<!-- ════════════════════════════════════════════
+  ██ SIMPLE INNER PAGES (placeholder)
+════════════════════════════════════════════ -->
+<div class="page-section" id="pg-staff">
+  <div class="page-banner"><h1>Staff &amp; Admin</h1><div class="breadcrumb"><a href="#" onclick="nav('home');return false">Home</a><span class="sep">›</span><span>Staff &amp; Admin</span></div></div>
+  <section class="sec"><div class="wrap"><p style="color:var(--text-m)">Staff and administrative team details will be displayed here.</p></div></section>
+</div>
+<div class="page-section" id="pg-auditor">
+  <div class="page-banner"><h1>Auditor Report</h1><div class="breadcrumb"><a href="#" onclick="nav('home');return false">Home</a><span class="sep">›</span><span>Auditor Report</span></div></div>
+  <section class="sec"><div class="wrap"><p style="color:var(--text-m)">Annual auditor report documents will be uploaded here.</p></div></section>
+</div>
+<div class="page-section" id="pg-calendar">
+  <div class="page-banner"><h1>Academic Calendar</h1><div class="breadcrumb"><a href="#" onclick="nav('home');return false">Home</a><span class="sep">›</span><span>Academic Calendar</span></div></div>
+  <section class="sec"><div class="wrap"><p style="color:var(--text-m)">Academic calendar for the current session will be displayed here.</p></div></section>
+</div>
+<div class="page-section" id="pg-rules">
+  <div class="page-banner"><h1>Rules &amp; Regulations</h1><div class="breadcrumb"><a href="#" onclick="nav('home');return false">Home</a><span class="sep">›</span><span>Rules &amp; Regulations</span></div></div>
+  <section class="sec"><div class="wrap"><p style="color:var(--text-m)">School rules and code of conduct will be listed here.</p></div></section>
+</div>
+<div class="page-section" id="pg-tc">
+  <div class="page-banner"><h1>TC &amp; Withdrawal</h1><div class="breadcrumb"><a href="#" onclick="nav('home');return false">Home</a><span class="sep">›</span><span>TC &amp; Withdrawal</span></div></div>
+  <section class="sec"><div class="wrap"><p style="color:var(--text-m)">Transfer Certificate and withdrawal procedure details will be provided here.</p></div></section>
+</div>
+
+<!-- ─────────────────── LIGHTBOX ─────────────────── -->
+<div class="lb" id="lb" onclick="closeLB()">
+  <img id="lb-img" src="" alt="Gallery"/>
+  <div class="lb-close"><i class="fa fa-times"></i></div>
+</div>
+
+<!-- ─────────────────── FOOTER ─────────────────── -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="f-brand">
+        <div class="f-logo" id="f-short"></div>
+        <p id="f-about"></p>
+        <div class="f-socials">
+          <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+      <div class="f-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#" onclick="nav('about');return false">About Us</a></li>
+          <li><a href="#" onclick="nav('news');return false">News &amp; Events</a></li>
+          <li><a href="#" onclick="nav('disclosure');return false">Public Disclosure</a></li>
+          <li><a href="#" onclick="nav('faculty');return false">Faculties</a></li>
+          <li><a href="#" onclick="nav('admission');return false">Admissions</a></li>
+          <li><a href="#" onclick="nav('gallery');return false">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>Academics</h4>
+        <ul>
+          <li><a href="#" onclick="nav('infrastructure');return false">Infrastructure</a></li>
+          <li><a href="#" onclick="nav('fee');return false">Fee Structure</a></li>
+          <li><a href="#" onclick="nav('calendar');return false">Academic Calendar</a></li>
+          <li><a href="#" onclick="nav('rules');return false">Rules &amp; Regulations</a></li>
+          <li><a href="#" onclick="nav('tc');return false">TC &amp; Withdrawal</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#" onclick="nav('contact');return false" style="flex-direction:column;align-items:flex-start;gap:2px"><span id="f-addr" style="color:rgba(255,255,255,.6);font-size:.83rem;padding-left:0"></span></a></li>
+          <li><a href="#" id="f-phone"></a></li>
+          <li><a href="#" id="f-email"></a></li>
+          <li><a href="#" id="f-time" style="pointer-events:none"></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom" id="f-copy"></div>
+  </div>
+</footer>
+
+<!-- Floating buttons -->
+<div class="fab-btns">
+  <a id="fab-wa" href="#" target="_blank" class="fab fab-wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+  <a href="#" class="fab fab-top" title="Back to Top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false"><i class="fa fa-arrow-up"></i></a>
+</div>
+
+<!-- ══════════════════════════════════════════
+  JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+/* ────────────────────────────────────
+   HELPERS
+──────────────────────────────────── */
+function $(id){ return document.getElementById(id) }
+function setTxt(id, txt){ if($(id)) $(id).textContent = txt }
+function setHTML(id, html){ if($(id)) $(id).innerHTML = html }
+function setAttr(id, attr, val){ if($(id)) $(id)[attr] = val }
+
+/* ────────────────────────────────────
+   SPA NAVIGATION
+──────────────────────────────────── */
+const allPages = document.querySelectorAll('.page-section');
+function nav(page){
+  allPages.forEach(p => p.classList.remove('active'));
+  const tgt = $(`pg-${page}`);
+  if(tgt){ tgt.classList.add('active'); window.scrollTo({top:0,behavior:'smooth'}); }
+  // highlight nav
+  document.querySelectorAll('.nav-ul > li').forEach(li => li.classList.remove('active'));
+}
+
+/* ────────────────────────────────────
+   MOBILE DRAWER
+──────────────────────────────────── */
+function openDrawer(){ $('mob-drawer').classList.add('open'); $('mob-ov').classList.add('show') }
+function closeDrawer(){ $('mob-drawer').classList.remove('open'); $('mob-ov').classList.remove('show') }
+
+/* ────────────────────────────────────
+   HERO SLIDER
+──────────────────────────────────── */
+let hSlide = 0, hTimer;
+function buildHero(){
+  const hero = $('hero');
+  hero.innerHTML = '';
+  SCHOOL.slides.forEach((s, i) => {
+    hero.innerHTML += `
+      <div class="slide slide-${i}${i===0?' on':''}">
+        <div class="slide-bg" style="background-image:url('${s.img}')"></div>
+        <div class="slide-ov"></div>
+        <div class="slide-body"><div class="slide-text">
+          <div class="s-tag">${s.tag}</div>
+          <h1>${s.h1}</h1>
+          <p>${s.p}</p>
+          <div class="slide-btns">
+            <a href="#" onclick="nav('admission');return false" class="btn-gold"><i class="fa fa-graduation-cap"></i> Apply Now</a>
+            <a href="#" onclick="nav('about');return false" class="btn-ghost">Discover More</a>
+          </div>
+        </div></div>
+      </div>`;
+  });
+  // dots
+  hero.innerHTML += `<div class="hero-dots">${SCHOOL.slides.map((_,i)=>`<div class="h-dot${i===0?' on':''}" onclick="goSlide(${i})"></div>`).join('')}</div>`;
+  hTimer = setInterval(()=>goSlide((hSlide+1)%SCHOOL.slides.length), 6500);
+}
+function goSlide(n){
+  clearInterval(hTimer);
+  document.querySelectorAll('.slide').forEach((s,i)=>s.classList.toggle('on',i===n));
+  document.querySelectorAll('.h-dot').forEach((d,i)=>d.classList.toggle('on',i===n));
+  hSlide=n;
+  hTimer=setInterval(()=>goSlide((hSlide+1)%SCHOOL.slides.length),6500);
+}
+
+/* ────────────────────────────────────
+   TICKER
+──────────────────────────────────── */
+function buildTicker(){
+  const doubled = [...SCHOOL.ticker, ...SCHOOL.ticker];
+  const html = doubled.map(t=>`<span><i class="fa fa-star"></i> ${t}</span>`).join('');
+  $('ticker-container').innerHTML = `
+    <div class="ticker-lbl">📢 Announcements</div>
+    <div class="ticker-track"><div class="ticker-txt">${html}</div></div>`;
+}
+
+/* ────────────────────────────────────
+   HOME PAGE BUILDERS
+──────────────────────────────────── */
+function buildHomeAbout(){
+  const yrs = new Date().getFullYear() - parseInt(SCHOOL.established);
+  setTxt('home-est', yrs+'+');
+  setHTML('home-about-text', SCHOOL.aboutShort);
+  setHTML('home-features', SCHOOL.features.map(f=>
+    `<div class="feat"><i class="fa fa-check-circle"></i><span>${f}</span></div>`).join(''));
+}
+function buildHomeStats(){
+  setHTML('home-stats', SCHOOL.stats.map(s=>
+    `<div class="stat-item"><div class="stat-num">${s.num}</div><div class="stat-lbl">${s.label}</div></div>`).join(''));
+}
+function buildHomeInfra(){
+  setHTML('home-infra', SCHOOL.infra.map(item=>
+    `<div class="infra-card">
+      <img src="${item.img}" alt="${item.name}" loading="lazy"/>
+      <div class="infra-ov"><span><i class="fa ${item.icon}"></i>${item.name}</span></div>
+    </div>`).join(''));
+}
+function buildHomeMsgs(){
+  function msgCard(p, role) {
+    const ini = p.name.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+    return `<div class="msg-card">
+      <div class="msg-top">
+        <div class="msg-avatar">${p.photo ? `<img src="${p.photo}" alt="${p.name}" style="width:100%;height:100%;border-radius:50%;object-fit:cover">` : ini}</div>
+        <div class="msg-person"><div class="pname">${p.name}</div><div class="prole">${role}</div></div>
+      </div>
+      <div class="msg-body">
+        <div class="msg-quote">"</div>
+        <p>${p.msg}</p>
+        <a href="#" class="msg-link" onclick="nav('${role==='Principal'?'principal':'manager'}');return false">Read Full Message <i class="fa fa-arrow-right"></i></a>
+      </div>
+    </div>`;
+  }
+  setHTML('home-msgs', msgCard(SCHOOL.principal,'Principal') + msgCard(SCHOOL.manager,'Manager'));
+}
+function buildHomeNews(){
+  setHTML('home-news', SCHOOL.news.map(n=>newsCard(n)).join(''));
+}
+function buildHomeGallery(){
+  setHTML('home-gallery', SCHOOL.gallery.slice(0,8).map((g,i)=>
+    `<div class="g-item" onclick="openLB('${g.src}')">
+      <img src="${g.src}" alt="${g.alt}" loading="lazy"/>
+      <div class="g-ov"><i class="fa fa-search-plus"></i></div>
+    </div>`).join(''));
+}
+function newsCard(n){
+  return `<div class="news-card">
+    <div class="news-img"><img src="${n.img}" alt="${n.title}" loading="lazy"/></div>
+    <div class="news-body">
+      <div class="news-date"><i class="fa fa-calendar-alt"></i> ${n.date}</div>
+      <h3>${n.title}</h3>
+      <p>${n.body}</p>
+      <a href="#" class="news-more">Read More <i class="fa fa-arrow-right"></i></a>
+    </div>
+  </div>`;
+}
+
+/* ────────────────────────────────────
+   INNER PAGES
+──────────────────────────────────── */
+function buildAbout(){
+  const yrs = new Date().getFullYear() - parseInt(SCHOOL.established);
+  setTxt('about-est', SCHOOL.established + ' ('+yrs+' years ago)');
+  setTxt('about-affno', SCHOOL.affNo);
+  setTxt('about-code', SCHOOL.schoolCode);
+  const paras = SCHOOL.aboutFull.split('\n\n').map(p=>`<p class="about-p">${p}</p>`).join('');
+  setHTML('about-full-text', paras);
+}
+function buildMsgPage(person, role, contId){
+  const ini = person.name.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+  const html = `<div style="display:grid;grid-template-columns:280px 1fr;gap:48px;align-items:start">
+    <div style="text-align:center">
+      <div style="width:180px;height:180px;border-radius:50%;margin:0 auto;background:var(--cream-d);border:5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:800;color:var(--maroon-d)">${person.photo ? `<img src="${person.photo}" alt="${person.name}" style="width:100%;height:100%;border-radius:50%;object-fit:cover">` : ini}</div>
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--maroon-d);margin-top:18px">${person.name}</h3>
+      <p style="font-size:.8rem;color:var(--text-l);font-weight:700;letter-spacing:1px;text-transform:uppercase">${role}</p>
+      <p style="font-size:.83rem;color:var(--text-m);margin-top:4px">${person.qual}</p>
+    </div>
+    <div>
+      <div class="sec-label">${role}'s Message</div>
+      <h2 class="sec-title" style="margin-bottom:8px">${person.quote}</h2>
+      <div class="divider"></div>
+      ${person.msg.split('\n\n').map(p=>`<p style="font-size:.93rem;color:var(--text-m);line-height:1.85;margin-bottom:16px">${p}</p>`).join('')}
+    </div>
+  </div>`;
+  setHTML(contId, html);
+}
+function buildFaculty(){
+  const rows = SCHOOL.faculty.map((f,i)=>
+    `<tr>
+      <td>${i+1}</td>
+      <td><div style="display:flex;align-items:center;gap:12px">
+        <div class="faculty-avatar">${f.name.split(' ').map(w=>w[0]).join('').substring(0,2)}</div>
+        <span style="font-weight:600;color:var(--text)">${f.name}</span>
+      </div></td>
+      <td>${f.desig}</td><td>${f.dept}</td><td>${f.qual}</td>
+      <td><span class="badge badge-${f.type.toLowerCase()}">${f.type}</span></td>
+    </tr>`).join('');
+  setHTML('faculty-tbody', rows);
+}
+function buildInfraFull(){
+  setHTML('infra-full-grid', SCHOOL.infra.map(item=>
+    `<div class="infra-card">
+      <img src="${item.img}" alt="${item.name}" loading="lazy"/>
+      <div class="infra-ov"><span><i class="fa ${item.icon}"></i>${item.name}</span></div>
+    </div>`).join(''));
+}
+function buildFee(){
+  const rows = SCHOOL.feeStructure.map((f,i)=>
+    `<tr><td class="sno">${i+1}</td><td style="font-weight:600">${f.cls}</td><td>${f.admissionFee}</td><td>${f.tuition}</td><td>${f.annual}</td></tr>`).join('');
+  setHTML('fee-tbody', rows);
+}
+function buildNews(){
+  setHTML('news-full-grid', SCHOOL.news.map(n=>newsCard(n)).join(''));
+}
+function buildGallery(){
+  setHTML('gallery-full-grid', SCHOOL.gallery.map((g,i)=>
+    `<div class="g-item" onclick="openLB('${g.src}')">
+      <img src="${g.src}" alt="${g.alt}" loading="lazy"/>
+      <div class="g-ov"><i class="fa fa-search-plus"></i></div>
+    </div>`).join(''));
+}
+
+/* ────────────────────────────────────
+   PUBLIC DISCLOSURE BUILDER
+──────────────────────────────────── */
+function buildDisclosure(){
+  const d = SCHOOL.disclosure;
+
+  // Table A — General Info
+  setHTML('pd-a-body', d.generalInfo.map(r=>
+    `<tr><td class="sno">${r.sno}</td>
+      <td class="info-col">${r.info}</td>
+      <td class="detail-col" data-key="a-${r.sno}" data-orig="${r.detail}"><span class="editable-cell" contenteditable="false">${r.detail || '<span class="na-badge">Not Filled</span>'}</span></td>
+    </tr>`).join(''));
+
+  // Table B — Documents
+  setHTML('pd-b-body', d.documents.map(r=>
+    `<tr><td class="sno">${r.sno}</td>
+      <td class="info-col">${r.doc}</td>
+      <td>${r.link
+        ? `<a href="${r.link}" target="_blank" class="view-btn"><i class="fa fa-eye"></i> View</a>`
+        : `<label class="upload-btn" title="Upload document link in SCHOOL config"><i class="fa fa-cloud-upload-alt"></i> Upload Link</label>`}
+      </td>
+    </tr>`).join(''));
+
+  // Table C — Results
+  setHTML('pd-c-body', d.results.map(r=>
+    `<tr><td class="sno">${r.sno}</td>
+      <td class="info-col">${r.doc}</td>
+      <td>${r.link
+        ? `<a href="${r.link}" target="_blank" class="view-btn"><i class="fa fa-eye"></i> View</a>`
+        : `<label class="upload-btn"><i class="fa fa-cloud-upload-alt"></i> Upload Link</label>`}
+      </td>
+    </tr>`).join(''));
+
+  // Table D — Staff
+  setHTML('pd-d-body', d.staff.map(r=>
+    `<tr><td class="sno">${r.sno}</td>
+      <td class="info-col">${r.info}</td>
+      <td><span class="editable-cell" contenteditable="false">${r.number || '<span class="na-badge">—</span>'}</span></td>
+      <td><span class="editable-cell" contenteditable="false">${r.names || '<span class="na-badge">Provide Link / List</span>'}</span></td>
+    </tr>`).join(''));
+
+  // Table E — Infrastructure
+  setHTML('pd-e-body', d.infrastructure.map(r=>
+    `<tr><td class="sno">${r.sno}</td>
+      <td class="info-col">${r.info}</td>
+      <td class="detail-col"><span class="editable-cell" contenteditable="false">${r.detail || '<span class="na-badge">Not Filled</span>'}</span></td>
+    </tr>`).join(''));
+}
+
+/* ────────────────────────────────────
+   EDIT MODE TOGGLE
+──────────────────────────────────── */
+let editMode = false;
+function toggleEdit(){
+  editMode = !editMode;
+  document.querySelectorAll('.editable-cell').forEach(el=>{
+    el.contentEditable = editMode ? 'true' : 'false';
+    el.style.cursor = editMode ? 'text' : 'default';
+  });
+  const btn = $('toggle-edit-btn');
+  if(editMode){
+    btn.innerHTML = '<i class="fa fa-lock"></i> Disable Editing';
+    btn.classList.add('active');
+    document.querySelector('.pd-body').classList.add('edit-mode');
+    alert('Edit mode ON. Click any cell in the tables to update values. Click "Disable Editing" when done.');
+  } else {
+    btn.innerHTML = '<i class="fa fa-unlock"></i> Enable Editing';
+    btn.classList.remove('active');
+    document.querySelector('.pd-body').classList.remove('edit-mode');
+  }
+}
+
+/* ────────────────────────────────────
+   EXPORT CONFIG
+──────────────────────────────────── */
+function exportConfig(){
+  // Capture any inline edits back into SCHOOL
+  document.querySelectorAll('.editable-cell').forEach(el=>{
+    // nothing persisted here — would need backend to truly save
+  });
+  const blob = new Blob(
+    [`/* CLM Public School — Exported Config ${new Date().toLocaleDateString()} */\n\nconst SCHOOL = ${JSON.stringify(SCHOOL, null, 2)};`],
+    {type:'text/javascript'}
+  );
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'clm_school_config.js';
+  a.click();
+}
+
+/* ────────────────────────────────────
+   LIGHTBOX
+──────────────────────────────────── */
+function openLB(src){ $('lb').classList.add('show'); $('lb-img').src = src }
+function closeLB(){ $('lb').classList.remove('show') }
+
+/* ────────────────────────────────────
+   FORM SUBMIT
+──────────────────────────────────── */
+function submitForm(e){
+  e.preventDefault();
+  alert('✅ Thank you! Your enquiry has been submitted. Our team will contact you shortly.');
+}
+
+/* ────────────────────────────────────
+   POPULATE ALL STATIC ELEMENTS
+──────────────────────────────────── */
+function populateStatic(){
+  // Topbar
+  setHTML('tb-phone', SCHOOL.phone);
+  setHTML('tb-email', SCHOOL.email);
+  setHTML('tb-addr', SCHOOL.address);
+  setHTML('tb-time', SCHOOL.timing);
+  // Header
+  setHTML('hdr-short', SCHOOL.short);
+  setHTML('hdr-name', SCHOOL.name);
+  setHTML('hdr-tag', SCHOOL.tagline);
+  setHTML('hdr-addr', SCHOOL.address);
+  // Page title
+  document.title = `${SCHOOL.name} | ${SCHOOL.address}`;
+  // Admission
+  setHTML('adm-phone', SCHOOL.phone2 || SCHOOL.phone);
+  // Contact
+  setHTML('c-addr', SCHOOL.address);
+  setHTML('c-phone', SCHOOL.phone);
+  setHTML('c-email', SCHOOL.email);
+  setHTML('c-time', SCHOOL.timing);
+  setAttr('c-map','src', SCHOOL.mapEmbed);
+  // Footer
+  setHTML('f-short', SCHOOL.short);
+  setHTML('f-about', SCHOOL.aboutShort.substring(0,200)+'...');
+  setHTML('f-addr', SCHOOL.address);
+  setHTML('f-phone', SCHOOL.phone);
+  setHTML('f-email', SCHOOL.email);
+  setHTML('f-time', SCHOOL.timing);
+  setHTML('f-copy', `© ${new Date().getFullYear()} ${SCHOOL.name}. All Rights Reserved.`);
+  setAttr('fab-wa','href', `https://wa.me/${SCHOOL.whatsapp.replace(/\D/g,'')}`);
+}
+
+/* ────────────────────────────────────
+   INIT
+──────────────────────────────────── */
+window.addEventListener('DOMContentLoaded', ()=>{
+  populateStatic();
+  buildHero();
+  buildTicker();
+  buildHomeAbout();
+  buildHomeStats();
+  buildHomeInfra();
+  buildHomeMsgs();
+  buildHomeNews();
+  buildHomeGallery();
+  buildAbout();
+  buildMsgPage(SCHOOL.principal, 'Principal', 'msg-page-content');
+  buildMsgPage(SCHOOL.manager, 'Manager', 'msg-manager-content');
+  buildFaculty();
+  buildInfraFull();
+  buildFee();
+  buildNews();
+  buildGallery();
+  buildDisclosure();
+});
+</script>
+</body>
+</html>
